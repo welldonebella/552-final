@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light Shepherd</title>
+<!-- Light Shepherd: the dish viewer. Open this file in a web browser to try the practice dish.
+     After each run, "Save instrument log" downloads the run as a JSON file, like the logs in demos/
+     (read it with fep2/logs.py). -->
+<style>
+:root{--surface-0:#F1EFE8;--surface-1:#FAF9F5;--surface-2:#FFFFFF;--bg-neutral:#EDEBE4;--text-primary:#1F1E1D;--text-secondary:#5F5E5A;--text-muted:#888780;--border:rgba(31,30,29,0.12);--border-strong:rgba(31,30,29,0.25);--border-accent:#378ADD;--radius:8px;--font-mono:ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--surface-0:#1A1A19;--surface-1:#242422;--surface-2:#2C2C2A;--bg-neutral:#30302E;--text-primary:#F1EFE8;--text-secondary:#B4B2A9;--text-muted:#888780;--border:rgba(241,239,232,0.12);--border-strong:rgba(241,239,232,0.25)}}
+body{margin:0;background:var(--surface-0);color:var(--text-primary);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+button{font:inherit;font-size:13px;background:transparent;color:var(--text-primary);border:0.5px solid var(--border-strong);border-radius:var(--radius);padding:6px 12px;cursor:pointer}
+button:hover{background:var(--surface-1)}
+.pl{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.5;color:var(--text-secondary)}
+.pl li{display:flex;gap:8px;align-items:flex-start;margin:0 0 7px}
+.mk{flex:0 0 44px;display:flex;justify-content:center;padding-top:2px}
+.kb{font-family:var(--font-mono);font-size:11px;color:var(--text-primary);background:var(--surface-2);border:0.5px solid var(--border-strong);border-radius:4px;padding:0 5px;white-space:nowrap}
+.stat{background:var(--bg-neutral);border-radius:var(--radius);padding:8px 12px}
+.stat .l{font-size:12px;color:var(--text-secondary)}.stat .v{font-size:20px;font-weight:500}
+.panel{background:var(--bg-neutral);border-radius:var(--radius);padding:12px 16px}
+.panel h2{font-size:14px;font-weight:500;margin:0 0 8px}
+</style>
+</head>
+<body>
+<main>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px;font-size:13px;color:var(--text-secondary)">
+<button id="bP">Practice dish</button>
+<span id="dishLab" style="margin-left:8px;color:var(--text-primary)"></span>
+<button id="bR" style="margin-left:auto">New run</button>
+</div>
+<canvas id="cv" width="680" height="380" tabindex="0" style="width:100%;border-radius:12px;border:0.5px solid var(--border);cursor:crosshair;touch-action:none;display:block;outline:none"></canvas>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px">
+<div class="stat"><div class="l">Healthy algae</div><div class="v" id="sOn">40</div></div>
+<div class="stat"><div class="l">Contaminants on patch</div><div class="v" id="sC">0</div></div>
+<div class="stat"><div class="l">Light level</div><div class="v" id="sL">Medium</div></div>
+<div class="stat"><div class="l">Time left</div><div class="v" id="sT">30 s</div></div>
+</div>
+<div id="endBox" style="display:none;margin-top:10px;background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:12px 16px">
+<div style="font-size:15px;font-weight:500;margin-bottom:6px">Run complete: score <span id="eH"></span> (healthy algae in the dish)</div>
+<div id="eB" style="font-size:13px;color:var(--text-secondary)"></div>
+<div id="eLog" style="font-size:13px;color:var(--text-secondary);margin-top:8px"></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px">
+<div class="panel"><h2>Goal</h2>
+<ul class="pl">
+<li><span class="mk"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#0F6E56" stroke-dasharray="2 2"/><path d="M4 12L12 4M2.5 9L9 2.5M7 13.5L13.5 7" stroke="#0F6E56" stroke-width="0.7" opacity="0.6"/></svg></span><span>Your score is the number of healthy algae in the dish when time runs out.</span></li>
+<li><span class="mk"><svg width="18" height="10" aria-hidden="true"><ellipse cx="9" cy="5" rx="7" ry="3.6" fill="#639922" stroke="#27500A" stroke-width="0.8"/><circle cx="12.8" cy="5" r="1.8" fill="#993C1D"/></svg></span><span>Algae divide only by eating, and the food is only on the nutrient patch.</span></li>
+<li><span class="mk"><svg width="18" height="10" aria-hidden="true"><ellipse cx="9" cy="5" rx="7" ry="3.6" fill="#639922" stroke="#27500A" stroke-width="0.8"/></svg></span><span>Look-alikes have no eyespot, eat the food too, and don't count toward your score.</span></li>
+<li><span class="mk"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.2" fill="#AFA9EC" stroke="#534AB7" stroke-width="0.8"/></svg></span><span>Contaminants on the patch slow the algae's growth.</span></li>
+<li><span class="mk"><svg width="18" height="10" aria-hidden="true"><ellipse cx="9" cy="5" rx="7" ry="3.6" fill="#B4B2A9" stroke="#888780" stroke-width="0.8"/></svg></span><span>Light-damaged algae turn grey and stop dividing.</span></li>
+<li><span class="mk"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="#888780" stroke-width="1"/></svg></span><span>Air bubbles block all cells.</span></li>
+</ul></div>
+<div class="panel"><h2>How to play</h2>
+<ul class="pl">
+<li><span class="mk"><span class="kb">Mouse</span></span><span>Hold the mouse button to shine the light, which follows the mouse at a limited speed.</span></li>
+<li><span class="mk"><span class="kb">1</span></span><span>Press 1 for dim light, which draws algae toward the light.</span></li>
+<li><span class="mk"><span class="kb">2</span></span><span>Press 2 for medium light.</span></li>
+<li><span class="mk"><span class="kb">3</span></span><span>Press 3 for bright light, which pushes algae away from the light and draws contaminants toward it.</span></li>
+<li><span class="mk"><span class="kb">1 2 3</span></span><span>Algae kept under light stop responding for a while.</span></li>
+<li><span class="mk"><span class="kb">Space</span></span><span>Press space to pause the run.</span></li>
+</ul></div>
+</div>
+</main>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888';
+const W=680,H=380,CX=340,CY=190,R=172,SIG=48,TMAX=60,VL=230,LV=[0.3,0.55,0.9],LN=['Dim','Medium','Bright'];
+const SPEED=2;                       // game seconds per real second: a 60 s game run lasts 30 s on screen
+const DECIDE=0.2;                    // the AI decides every DECIDE game seconds (0.2 = 10 Hz on screen); runs are logged at the same rate
+const V0=5,VLIT=26,FEED=7,CFEED=10,DR=1.0,EDIV=7,EAT=1,LK=2,ITH=0.02,CAP=1000,FAR=170;
+let dish='practice',S,lvl=1,runNo=0;
+function rnd(a,b){return a+Math.random()*(b-a)}
+function gauss(){return Math.sqrt(-2*Math.log(Math.random()+1e-12))*Math.cos(2*Math.PI*Math.random())}
+function inDish(m){for(;;){const x=rnd(CX-R,CX+R),y=rnd(CY-R,CY+R);if(Math.hypot(x-CX,y-CY)<R-(m||10))return[x,y]}}
+function blocked(x,y,r){if(Math.hypot(x-CX,y-CY)>R-r)return true;return S.bub.some(b=>Math.hypot(x-b.x,y-b.y)<b.r+r)}
+function spot(av){let p,k=0;do{p=inDish(12)}while((blocked(p[0],p[1],6)||(av&&Math.hypot(p[0]-S.patch.x,p[1]-S.patch.y)<S.patch.r+20))&&++k<100);return p}
+function reset(){
+ lvl=1;                                 // every run starts with the light set to medium
+ runNo++;
+ const patch={x:CX+105,y:CY-40,r:42};
+ S={t:0,cd:3*SPEED,paused:false,patch,bub:[],T:0.5,drift:[0,0],m:{x:CX,y:CY,down:false},L:{x:CX,y:CY},over:false,cells:[],con:[],mim:[],num:Math.floor(rnd(1,21))};
+ S.bub=[{x:CX-10,y:CY-10,r:18},{x:CX+30,y:CY+70,r:16}];
+ // the culture starts in two clumps, far from the patch
+ let centers=[],spreads=[];
+ centers=[[CX-95+rnd(-20,20),CY+55+rnd(-20,20)],[CX-60+rnd(-20,20),CY-110+rnd(-20,20)]];spreads=[rnd(20,40),rnd(20,40)]
+ const per=centers.map((_,i)=>Math.floor(40/centers.length)+(i<40%centers.length?1:0));
+ centers.forEach((cl,j)=>{for(let i=0;i<per[j];i++){let x,y,k=0;do{x=cl[0]+(Math.random()-.5)*2*spreads[j];y=cl[1]+(Math.random()-.5)*2*spreads[j]}while(blocked(x,y,6)&&++k<100);S.cells.push({x,y,h:rnd(0,6.3),hab:0,dmg:0,resp:1,div:rnd(0,1)})}});
+ const nm=12;
+ for(let i=0;i<nm;i++){let x,y,k=0;if(Math.random()<0.6){const j=Math.floor(Math.random()*centers.length),cl=centers[j],sp=spreads[j]*1.2;do{x=cl[0]+(Math.random()-.5)*2*sp;y=cl[1]+(Math.random()-.5)*2*sp}while(blocked(x,y,6)&&++k<100)}else{[x,y]=spot(true)}S.mim.push({x,y,h:rnd(0,6.3)})}
+ const nc=8;
+ for(let i=0;i<nc;i++){const p=spot(true);S.con.push({x:p[0],y:p[1],h:rnd(0,6.3),div:rnd(0,1)})}
+ S.F0=9000;S.F=S.F0;
+ const rc=v=>Math.round(v*10)/10;
+ S.rec={meta:{version:'2026-11-23',dish,num:S.num,run:runNo,TMAX,DT:DECIDE,SPEED,real_seconds:TMAX/SPEED,R,CX,CY,SIG,VL,T:S.T,drift:S.drift,F0:S.F0,
+   patch:{x:rc(patch.x-CX),y:rc(patch.y-CY),r:patch.r},bubbles:S.bub.map(b=>({x:rc(b.x-CX),y:rc(b.y-CY),r:rc(b.r)}))},steps:[]};
+ S.nextRec=0;
+ dishLab.textContent='Practice dish '+S.num;endBox.style.display='none';
+}
+function pos(e){const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height}}
+cv.addEventListener('pointerdown',e=>{cv.focus();Object.assign(S.m,pos(e),{down:true});cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>Object.assign(S.m,pos(e)));
+cv.addEventListener('pointerup',()=>S.m.down=false);
+cv.addEventListener('keydown',e=>{if(e.key==='1')lvl=0;if(e.key==='2')lvl=1;if(e.key==='3')lvl=2;if(e.key===' '){e.preventDefault();if(!S.over)S.paused=!S.paused}});
+function turnToward(o,w,r,dt){let a=w-o.h;a=Math.atan2(Math.sin(a),Math.cos(a));o.h+=a*Math.min(1,r*dt)}
+function move(o,sp,dt,r){const nx=o.x+(Math.cos(o.h)*sp+S.drift[0])*dt,ny=o.y+(Math.sin(o.h)*sp+S.drift[1])*dt;if(blocked(nx,ny,r))o.h+=Math.PI*rnd(0.6,1.4);else{o.x=nx;o.y=ny}}
+function onPatch(o){return Math.hypot(o.x-S.patch.x,o.y-S.patch.y)<S.patch.r}
+function step(dt){
+ if(S.over||S.paused)return;
+ if(S.cd>0){S.cd-=dt;return}
+ const dx0=S.m.x-S.L.x,dy0=S.m.y-S.L.y,d0=Math.hypot(dx0,dy0),mv=Math.min(d0,VL*dt);if(d0>0){S.L.x+=dx0/d0*mv;S.L.y+=dy0/d0*mv}
+ if(S.t>=S.nextRec-1e-9){record();S.nextRec+=DECIDE}
+ S.t+=dt;if(S.t>=TMAX){finish();return}
+ const B=S.m.down?LV[lvl]:0,born=[],cborn=[];
+ const crowd=S.con.filter(onPatch).length*0.25+S.mim.filter(onPatch).length*0.12;
+ const na=S.cells.filter(c=>c.dmg<1&&onPatch(c)).length,nm=S.mim.filter(onPatch).length;
+ const want=(na+nm)*EAT*dt,got=Math.min(S.F,want),frac=want>0?got/want:0;S.F-=got;
+ S.cells.forEach(c=>{
+  const dx=S.L.x-c.x,dy=S.L.y-c.y,d=Math.hypot(dx,dy)||1,I=B*Math.exp(-d*d/(2*SIG*SIG));
+  c.hab=Math.min(1,Math.max(0,c.hab+(I*0.35-0.06)*dt));if(I>0.6)c.dmg+=(I-0.6)*dt*0.5;
+  const dead=c.dmg>=1,feeding=!dead&&onPatch(c);c.h+=gauss()*Math.sqrt(2*DR*dt);
+  if(!dead&&I>ITH){const k=(I>S.T?-1:1)*Math.min(1,Math.abs(I-S.T)*3+0.15)*(1-c.hab)*c.resp;turnToward(c,Math.atan2(k*dy,k*dx),4*Math.abs(k),dt)}
+  move(c,dead?8:(feeding?FEED:(I>ITH?VLIT:V0)),dt,4);
+  if(feeding){c.div+=EAT*dt*frac*Math.max(0,1-LK*I)/((1+crowd)*EDIV);if(c.div>=1&&S.cells.length+born.length<CAP){c.div=0;born.push({x:c.x+rnd(-3,3),y:c.y+rnd(-3,3),h:rnd(0,6.3),hab:c.hab,dmg:c.dmg*0.5,resp:c.resp,div:0})}}
+ });
+ S.cells.push(...born);
+ S.con.forEach(o=>{const dx=S.L.x-o.x,dy=S.L.y-o.y,d=Math.hypot(dx,dy)||1,I=B*Math.exp(-d*d/(2*SIG*SIG));o.h+=gauss()*Math.sqrt(2*DR*1.8*dt);if(I>0.25)turnToward(o,Math.atan2(dy,dx),3*I,dt);move(o,onPatch(o)?CFEED:18,dt,4);
+  o.div+=dt/(onPatch(o)?22:45);if(o.div>=1&&S.con.length+cborn.length<60){o.div=0;cborn.push({x:o.x+rnd(-3,3),y:o.y+rnd(-3,3),h:rnd(0,6.3),div:0})}});
+ S.con.push(...cborn);
+ S.mim.forEach(o=>{o.h+=gauss()*Math.sqrt(2*DR*dt);move(o,onPatch(o)?FEED:V0,dt,4)});
+}
+function record(){
+ const r1=v=>Math.round(v*10)/10,a=[],m=[],c=[];
+ S.cells.forEach(o=>{a.push(r1(o.x-CX),r1(o.y-CY),o.dmg>=1?1:0)});
+ S.mim.forEach(o=>{m.push(r1(o.x-CX),r1(o.y-CY))});
+ S.con.forEach(o=>{c.push(r1(o.x-CX),r1(o.y-CY))});
+ S.rec.steps.push({t:Math.round(S.t*100)/100,L:[r1(S.L.x-CX),r1(S.L.y-CY)],mouse:[r1(S.m.x-CX),r1(S.m.y-CY)],down:S.m.down?1:0,lvl:lvl+1,F:Math.round(S.F),a,m,c});
+}
+function saveLog(e){e.preventDefault();if(!S.rec)return;
+ const blob=new Blob([JSON.stringify(S.rec)],{type:'application/json'}),u=URL.createObjectURL(blob),k=document.createElement('a');
+ k.href=u;k.download='practice_dish'+String(S.num).padStart(3,'0')+'_run'+String(runNo).padStart(3,'0')+'.json';
+ document.body.appendChild(k);k.click();k.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+function finish(){S.over=true;S.m.down=false;const live=S.cells.filter(c=>c.dmg<1),onp=live.filter(onPatch).length;
+ eH.textContent=live.length;eB.textContent='Healthy algae on the patch: '+onp+'. Light-damaged algae: '+(S.cells.length-live.length)+'. Food left: '+Math.round(100*S.F/S.F0)+'%. Contaminants on patch: '+S.con.filter(onPatch).length+'. Look-alikes on patch: '+S.mim.filter(onPatch).length+'.';
+ S.rec.meta.score=live.length;S.rec.meta.on_patch=onp;S.rec.meta.food_left=Math.round(S.F);
+ eLog.textContent='Instrument log of this run: ';
+ const sv=document.createElement('a');sv.href='#';sv.textContent='Save instrument log';sv.style.color='var(--border-accent)';sv.onclick=saveLog;eLog.appendChild(sv);
+ endBox.style.display='block'}
+function hatch(){ctx.save();ctx.beginPath();ctx.arc(S.patch.x,S.patch.y,S.patch.r,0,7);ctx.clip();ctx.strokeStyle='rgba(15,110,86,'+(0.06+0.34*S.F/S.F0).toFixed(2)+')';ctx.lineWidth=1;for(let k=-2*S.patch.r;k<2*S.patch.r;k+=7){ctx.beginPath();ctx.moveTo(S.patch.x+k-S.patch.r,S.patch.y-S.patch.r);ctx.lineTo(S.patch.x+k+S.patch.r,S.patch.y+S.patch.r);ctx.stroke()}ctx.restore();
+ ctx.setLineDash([4,4]);ctx.strokeStyle='#0F6E56';ctx.beginPath();ctx.arc(S.patch.x,S.patch.y,S.patch.r,0,7);ctx.stroke();ctx.setLineDash([])}
+function alga(x,y,h,f,s,eye){ctx.save();ctx.translate(x,y);ctx.rotate(h);ctx.beginPath();ctx.ellipse(0,0,6,3.2,0,0,7);ctx.fillStyle=f;ctx.fill();ctx.strokeStyle=s;ctx.lineWidth=0.8;ctx.stroke();if(eye){ctx.beginPath();ctx.arc(3.1,0,1.7,0,7);ctx.fillStyle='#993C1D';ctx.fill()}ctx.restore()}
+function banner(t){ctx.fillStyle=css('--surface-2');ctx.strokeStyle=css('--border-strong');const w=ctx.measureText(t).width+40;ctx.beginPath();ctx.roundRect(CX-w/2,CY-24,w,48,8);ctx.fill();ctx.stroke();ctx.fillStyle=css('--text-primary');ctx.fillText(t,CX-w/2+20,CY+7)}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle=css('--surface-1');ctx.beginPath();ctx.arc(CX,CY,R,0,7);ctx.fill();ctx.strokeStyle=css('--border-strong');ctx.lineWidth=1;ctx.stroke();
+ hatch();ctx.font='12px sans-serif';ctx.fillStyle=css('--text-secondary');ctx.fillText('Nutrient patch',S.patch.x-38,S.patch.y-S.patch.r-6);
+ S.bub.forEach(b=>{ctx.fillStyle=css('--surface-2');ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,7);ctx.fill();ctx.strokeStyle='#888780';ctx.stroke();ctx.beginPath();ctx.arc(b.x-b.r*0.35,b.y-b.r*0.35,b.r*0.25,3.6,5.2);ctx.strokeStyle='#B4B2A9';ctx.stroke()});
+ if(S.m.down&&!S.over){const B=LV[lvl];ctx.fillStyle='rgba(239,159,39,'+(0.1+0.35*B).toFixed(2)+')';ctx.beginPath();ctx.arc(S.L.x,S.L.y,SIG*1.6,0,7);ctx.fill();ctx.fillStyle='rgba(239,159,39,'+(0.18+0.45*B).toFixed(2)+')';ctx.beginPath();ctx.arc(S.L.x,S.L.y,SIG*0.7,0,7);ctx.fill()}
+ else{ctx.strokeStyle='#EF9F27';ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(S.L.x,S.L.y,SIG*0.7,0,7);ctx.stroke();ctx.setLineDash([])}
+ S.con.forEach(o=>{ctx.beginPath();ctx.arc(o.x,o.y,4.2,0,7);ctx.fillStyle='#AFA9EC';ctx.fill();ctx.strokeStyle='#534AB7';ctx.lineWidth=0.8;ctx.stroke()});
+ S.mim.forEach(o=>alga(o.x,o.y,o.h,'#639922','#27500A',false));
+ S.cells.forEach(c=>{const d=c.dmg>=1;alga(c.x,c.y,c.h,d?'#B4B2A9':'#639922',d?'#888780':'#27500A',!d)});
+ ctx.strokeStyle=css('--text-secondary');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(S.m.x-6,S.m.y);ctx.lineTo(S.m.x+6,S.m.y);ctx.moveTo(S.m.x,S.m.y-6);ctx.lineTo(S.m.x,S.m.y+6);ctx.stroke();
+ ctx.font='11px sans-serif';const lt=LN[lvl];const tw=ctx.measureText(lt).width+10;ctx.fillStyle=css('--surface-2');ctx.strokeStyle=css('--border-strong');ctx.beginPath();ctx.roundRect(S.m.x+10,S.m.y+8,tw,16,4);ctx.fill();ctx.stroke();ctx.fillStyle=css('--text-primary');ctx.fillText(lt,S.m.x+15,S.m.y+20);
+ ctx.font='16px sans-serif';if(S.cd>0)banner('Starting in '+Math.ceil(S.cd/SPEED));else if(S.paused)banner('Paused: press space to resume');}
+const sOn=document.getElementById('sOn'),sC=document.getElementById('sC'),sL=document.getElementById('sL'),sT=document.getElementById('sT');
+const endBox=document.getElementById('endBox'),eH=document.getElementById('eH'),eB=document.getElementById('eB'),eLog=document.getElementById('eLog'),dishLab=document.getElementById('dishLab');
+let last=performance.now(),acc=0,hud=0;
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;acc+=dt*SPEED;while(acc>1/60){step(1/60);acc-=1/60}draw();
+ if((hud+=dt)>0.15){hud=0;sOn.textContent=S.cells.filter(c=>c.dmg<1).length;sC.textContent=S.con.filter(onPatch).length;sL.textContent=LN[lvl];sT.textContent=Math.max(0,Math.ceil((TMAX-S.t)/SPEED))+' s'}
+ requestAnimationFrame(loop)}
+const bP=document.getElementById('bP');
+function mark(){bP.style.borderColor='var(--border-accent)'}
+bP.onclick=()=>{dish='practice';reset();mark();cv.focus()};
+document.getElementById('bR').onclick=()=>{reset();cv.focus()};
+reset();mark();requestAnimationFrame(loop);
+</script>
+</body>
+</html>

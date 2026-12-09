@@ -1,0 +1,9 @@
+# The grading container is built from this file, so installing it gives you
+# exactly the grader's environment. Python 3.12 or newer.
+#
+# Do not add packages: the grading container runs offline, so an import that
+# is not listed here fails there. PyTorch runs on CPU only.
+numpy==2.5.5
+torch==2.15.0
+stable-baselines3==2.9.2
+gymnasium==1.4.0

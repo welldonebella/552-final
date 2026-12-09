@@ -1,0 +1,45 @@
+{
+ "problems": {
+  "2": {
+   "better": "higher",
+   "random": {
+    "mean": 49.577256944444436,
+    "sd": 1.1128787074112492,
+    "runs": [
+     50.57,
+     49.78,
+     48.38
+    ]
+   },
+   "naive": {
+    "mean": 106.03038194444444,
+    "sd": 0.0,
+    "runs": [
+     106.03
+    ]
+   },
+   "reference": {
+    "mean": 709.2716145833334,
+    "sd": 6.226227192293934,
+    "runs": [
+     705.5,
+     716.28,
+     706.61,
+     707.81,
+     698.27,
+     710.16,
+     714.07,
+     716.47,
+     702.48,
+     715.07
+    ]
+   }
+  }
+ },
+ "anchors": {
+  "Floor": "random light",
+  "Basic": "dim light parked on the patch",
+  "Strong": "reference solution"
+ },
+ "note": "Written by tools/calibrate.py; do not edit by hand."
+}

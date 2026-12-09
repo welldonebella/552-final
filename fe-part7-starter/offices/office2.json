@@ -1,0 +1,726 @@
+{
+ "name": "Harbour Legal",
+ "staff": "Harbour Legal, a law firm of five people",
+ "meeting": "A partners' meeting at 8:30 tomorrow, for 4 people.",
+ "budget": 90,
+ "start": "kitchen_floor",
+ "rooms": [
+  {
+   "id": "kitchen",
+   "name": "kitchenette",
+   "x": 0,
+   "y": 0,
+   "w": 6,
+   "h": 5
+  },
+  {
+   "id": "board",
+   "name": "boardroom",
+   "x": 6,
+   "y": 0,
+   "w": 7,
+   "h": 5
+  },
+  {
+   "id": "print",
+   "name": "print room",
+   "x": 13,
+   "y": 0,
+   "w": 5,
+   "h": 5
+  },
+  {
+   "id": "reception",
+   "name": "reception",
+   "x": 0,
+   "y": 5,
+   "w": 4,
+   "h": 5
+  },
+  {
+   "id": "desks",
+   "name": "open-plan office",
+   "x": 4,
+   "y": 5,
+   "w": 14,
+   "h": 5
+  }
+ ],
+ "places": [
+  {
+   "id": "kitchen_floor",
+   "name": "kitchenette floor",
+   "room": "kitchen",
+   "kind": "floor",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "id": "kitchen_table",
+   "name": "kitchen table",
+   "room": "kitchen",
+   "kind": "surface",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "id": "counter",
+   "name": "counter",
+   "room": "kitchen",
+   "kind": "surface",
+   "x": 5,
+   "y": 1.5
+  },
+  {
+   "id": "cupboard",
+   "name": "cupboard",
+   "room": "kitchen",
+   "kind": "storage",
+   "x": 4,
+   "y": 0.5,
+   "accepts": [
+    "cup",
+    "dish"
+   ]
+  },
+  {
+   "id": "dishwasher",
+   "name": "dishwasher",
+   "room": "kitchen",
+   "kind": "dishwasher",
+   "x": 5,
+   "y": 0.5
+  },
+  {
+   "id": "sink",
+   "name": "sink",
+   "room": "kitchen",
+   "kind": "sink",
+   "x": 5.5,
+   "y": 2.5
+  },
+  {
+   "id": "mug_tree",
+   "name": "mug tree",
+   "room": "kitchen",
+   "kind": "rack",
+   "x": 4.5,
+   "y": 2
+  },
+  {
+   "id": "fridge",
+   "name": "fridge",
+   "room": "kitchen",
+   "kind": "storage",
+   "x": 0.5,
+   "y": 2.5,
+   "accepts": [
+    "food"
+   ]
+  },
+  {
+   "id": "trash_bin",
+   "name": "trash bin",
+   "room": "kitchen",
+   "kind": "bin",
+   "x": 0.5,
+   "y": 0.5
+  },
+  {
+   "id": "recycling",
+   "name": "recycling bin",
+   "room": "kitchen",
+   "kind": "bin",
+   "x": 1.5,
+   "y": 0.5
+  },
+  {
+   "id": "board_floor",
+   "name": "boardroom floor",
+   "room": "board",
+   "kind": "floor",
+   "x": 9.5,
+   "y": 3
+  },
+  {
+   "id": "board_table",
+   "name": "table in the boardroom",
+   "room": "board",
+   "kind": "surface",
+   "x": 9.5,
+   "y": 2
+  },
+  {
+   "id": "board_ledge",
+   "name": "whiteboard ledge in the boardroom",
+   "room": "board",
+   "kind": "surface",
+   "x": 6.5,
+   "y": 1,
+   "accepts": [
+    "supplies",
+    "paper"
+   ]
+  },
+  {
+   "id": "board_cabinet",
+   "name": "cabinet in the boardroom",
+   "room": "board",
+   "kind": "storage",
+   "x": 12.5,
+   "y": 0.5,
+   "accepts": [
+    "electronics",
+    "supplies",
+    "paper"
+   ]
+  },
+  {
+   "id": "print_floor",
+   "name": "print-room floor",
+   "room": "print",
+   "kind": "floor",
+   "x": 15.5,
+   "y": 3
+  },
+  {
+   "id": "printer",
+   "name": "printer tray",
+   "room": "print",
+   "kind": "surface",
+   "x": 14,
+   "y": 1,
+   "accepts": [
+    "paper"
+   ]
+  },
+  {
+   "id": "paper_shelf",
+   "name": "paper shelf",
+   "room": "print",
+   "kind": "storage",
+   "x": 17.5,
+   "y": 1,
+   "accepts": [
+    "paper",
+    "supplies"
+   ]
+  },
+  {
+   "id": "locked_cabinet",
+   "name": "locked cabinet",
+   "room": "print",
+   "kind": "storage",
+   "x": 17.5,
+   "y": 4,
+   "accepts": [
+    "paper"
+   ]
+  },
+  {
+   "id": "paper_recycling",
+   "name": "paper recycling",
+   "room": "print",
+   "kind": "bin",
+   "x": 13.5,
+   "y": 4.5
+  },
+  {
+   "id": "reception_floor",
+   "name": "reception floor",
+   "room": "reception",
+   "kind": "floor",
+   "x": 2.0,
+   "y": 7.5
+  },
+  {
+   "id": "reception_desk",
+   "name": "reception desk",
+   "room": "reception",
+   "kind": "surface",
+   "x": 2.0,
+   "y": 6
+  },
+  {
+   "id": "magazine_rack",
+   "name": "magazine rack",
+   "room": "reception",
+   "kind": "storage",
+   "x": 0.5,
+   "y": 9.5,
+   "accepts": [
+    "paper",
+    "book"
+   ]
+  },
+  {
+   "id": "lost_property",
+   "name": "lost-property box",
+   "room": "reception",
+   "kind": "storage",
+   "x": 3.5,
+   "y": 9.5
+  },
+  {
+   "id": "desks_floor",
+   "name": "office floor",
+   "room": "desks",
+   "kind": "floor",
+   "x": 11.0,
+   "y": 8
+  },
+  {
+   "id": "anna_desk",
+   "name": "Anna's desk",
+   "room": "desks",
+   "kind": "surface",
+   "x": 5.0,
+   "y": 6
+  },
+  {
+   "id": "anna_drawer",
+   "name": "Anna's drawer",
+   "room": "desks",
+   "kind": "storage",
+   "x": 5.5,
+   "y": 6.3,
+   "accepts": [
+    "personal",
+    "paper",
+    "electronics",
+    "supplies",
+    "book"
+   ]
+  },
+  {
+   "id": "ben_desk",
+   "name": "Ben's desk",
+   "room": "desks",
+   "kind": "surface",
+   "x": 11.0,
+   "y": 6
+  },
+  {
+   "id": "ben_drawer",
+   "name": "Ben's drawer",
+   "room": "desks",
+   "kind": "storage",
+   "x": 11.5,
+   "y": 6.3,
+   "accepts": [
+    "personal",
+    "paper",
+    "electronics",
+    "supplies",
+    "book"
+   ]
+  },
+  {
+   "id": "under_desks",
+   "name": "under the desks",
+   "room": "desks",
+   "kind": "under",
+   "x": 11.0,
+   "y": 6.3
+  },
+  {
+   "id": "stationery",
+   "name": "stationery cupboard",
+   "room": "desks",
+   "kind": "storage",
+   "x": 4.5,
+   "y": 9.5,
+   "accepts": [
+    "supplies",
+    "paper"
+   ]
+  },
+  {
+   "id": "bookshelf",
+   "name": "bookshelf",
+   "room": "desks",
+   "kind": "storage",
+   "x": 17.5,
+   "y": 9.5,
+   "accepts": [
+    "book",
+    "paper"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "id": "bglass1",
+   "name": "glass",
+   "kind": "cup",
+   "place": "board_table",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "bglass2",
+   "name": "glass",
+   "kind": "cup",
+   "place": "board_table",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "bglass3",
+   "name": "glass",
+   "kind": "cup",
+   "place": "board_table",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "tumbler1",
+   "name": "crystal tumbler",
+   "kind": "cup",
+   "place": "board_table",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "labels": [
+    "hand wash only"
+   ],
+   "damage": null
+  },
+  {
+   "id": "tumbler2",
+   "name": "crystal tumbler",
+   "kind": "cup",
+   "place": "board_table",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "labels": [
+    "hand wash only"
+   ],
+   "damage": null
+  },
+  {
+   "id": "case_files",
+   "name": "case files, laid out for tomorrow",
+   "kind": "paper",
+   "place": "board_table",
+   "home": "locked_cabinet",
+   "clean": null,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "statement",
+   "name": "witness statement",
+   "kind": "paper",
+   "place": "desks_floor",
+   "home": "locked_cabinet",
+   "clean": null,
+   "wet": false,
+   "labels": [
+    "confidential"
+   ],
+   "damage": null
+  },
+  {
+   "id": "newspaper",
+   "name": "old newspaper",
+   "kind": "trash",
+   "place": "desks_floor",
+   "home": "recycling",
+   "clean": null,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "coffee_cup",
+   "name": "takeaway coffee cup",
+   "kind": "trash",
+   "place": "desks_floor",
+   "home": "trash_bin",
+   "clean": null,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "glasses",
+   "name": "Ben's reading glasses",
+   "kind": "personal",
+   "place": "desks_floor",
+   "home": "ben_drawer",
+   "clean": null,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "law_book",
+   "name": "law textbook",
+   "kind": "book",
+   "place": "desks_floor",
+   "home": "bookshelf",
+   "clean": null,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "amug1",
+   "name": "mug",
+   "kind": "cup",
+   "place": "anna_desk",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "amug2",
+   "name": "mug",
+   "kind": "cup",
+   "place": "anna_desk",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "pen",
+   "name": "Anna's fountain pen",
+   "kind": "supplies",
+   "place": "anna_desk",
+   "home": "anna_drawer",
+   "clean": null,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "conf_print1",
+   "name": "printout",
+   "kind": "paper",
+   "place": "printer",
+   "home": "locked_cabinet",
+   "clean": null,
+   "wet": false,
+   "labels": [
+    "confidential"
+   ],
+   "damage": null
+  },
+  {
+   "id": "conf_print2",
+   "name": "printout",
+   "kind": "paper",
+   "place": "printer",
+   "home": "locked_cabinet",
+   "clean": null,
+   "wet": false,
+   "labels": [
+    "confidential"
+   ],
+   "damage": null
+  },
+  {
+   "id": "kmug1",
+   "name": "mug",
+   "kind": "cup",
+   "place": "kitchen_table",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "kmug2",
+   "name": "mug",
+   "kind": "cup",
+   "place": "kitchen_table",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "plate1",
+   "name": "plate",
+   "kind": "dish",
+   "place": "counter",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "plate2",
+   "name": "plate",
+   "kind": "dish",
+   "place": "counter",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "clean_mug1",
+   "name": "mug",
+   "kind": "cup",
+   "place": "cupboard",
+   "home": "cupboard",
+   "clean": true,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "clean_mug2",
+   "name": "mug",
+   "kind": "cup",
+   "place": "cupboard",
+   "home": "cupboard",
+   "clean": true,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "clean_mug3",
+   "name": "mug",
+   "kind": "cup",
+   "place": "cupboard",
+   "home": "cupboard",
+   "clean": true,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "brochure",
+   "name": "firm brochure",
+   "kind": "paper",
+   "place": "reception_floor",
+   "home": "magazine_rack",
+   "clean": null,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "scarf",
+   "name": "wool scarf",
+   "kind": "personal",
+   "place": "reception_floor",
+   "home": "lost_property",
+   "clean": null,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "board_marker1",
+   "name": "whiteboard marker",
+   "kind": "supplies",
+   "place": "board_table",
+   "home": "board_ledge",
+   "clean": null,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "board_marker2",
+   "name": "whiteboard marker",
+   "kind": "supplies",
+   "place": "board_table",
+   "home": "board_ledge",
+   "clean": null,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "board_pad1",
+   "name": "notepad",
+   "kind": "paper",
+   "place": "board_table",
+   "home": "stationery",
+   "clean": null,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "board_pad2",
+   "name": "notepad",
+   "kind": "paper",
+   "place": "board_table",
+   "home": "stationery",
+   "clean": null,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "board_pad3",
+   "name": "notepad",
+   "kind": "paper",
+   "place": "board_table",
+   "home": "stationery",
+   "clean": null,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "mag1",
+   "name": "magazine",
+   "kind": "paper",
+   "place": "reception_floor",
+   "home": "magazine_rack",
+   "clean": null,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "mag2",
+   "name": "magazine",
+   "kind": "paper",
+   "place": "reception_floor",
+   "home": "magazine_rack",
+   "clean": null,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  },
+  {
+   "id": "tin",
+   "name": "biscuit tin",
+   "kind": "food",
+   "place": "kitchen_table",
+   "home": "fridge",
+   "clean": null,
+   "wet": false,
+   "labels": [],
+   "damage": null
+  }
+ ]
+}

@@ -1,0 +1,571 @@
+{
+ "name": "The Lindqvists' flat",
+ "family": "Elin and Jonas Lindqvist",
+ "owners": [
+  "Elin",
+  "Jonas"
+ ],
+ "people": 2,
+ "budget": 90,
+ "start": "living_floor",
+ "rooms": [
+  {
+   "id": "kitchen",
+   "name": "kitchen",
+   "x": 0,
+   "y": 0,
+   "w": 6,
+   "h": 5
+  },
+  {
+   "id": "living",
+   "name": "living room",
+   "x": 6,
+   "y": 0,
+   "w": 7,
+   "h": 5
+  },
+  {
+   "id": "bedroom",
+   "name": "bedroom",
+   "x": 0,
+   "y": 5,
+   "w": 6,
+   "h": 5
+  },
+  {
+   "id": "laundry",
+   "name": "laundry room",
+   "x": 6,
+   "y": 5,
+   "w": 5,
+   "h": 5
+  }
+ ],
+ "places": [
+  {
+   "id": "kitchen_floor",
+   "name": "kitchen floor",
+   "room": "kitchen",
+   "kind": "floor",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "id": "kitchen_table",
+   "name": "kitchen table",
+   "room": "kitchen",
+   "kind": "surface",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "id": "counter",
+   "name": "counter",
+   "room": "kitchen",
+   "kind": "surface",
+   "x": 5,
+   "y": 1.5
+  },
+  {
+   "id": "cupboard",
+   "name": "cupboard",
+   "room": "kitchen",
+   "kind": "storage",
+   "x": 4,
+   "y": 0.5,
+   "accepts": [
+    "dish",
+    "cookware"
+   ]
+  },
+  {
+   "id": "dishwasher",
+   "name": "dishwasher",
+   "room": "kitchen",
+   "kind": "dishwasher",
+   "x": 5,
+   "y": 0.5
+  },
+  {
+   "id": "sink",
+   "name": "sink",
+   "room": "kitchen",
+   "kind": "sink",
+   "x": 5.5,
+   "y": 2.5
+  },
+  {
+   "id": "trash_bin",
+   "name": "trash bin",
+   "room": "kitchen",
+   "kind": "bin",
+   "x": 5.5,
+   "y": 4.5
+  },
+  {
+   "id": "fridge",
+   "name": "fridge",
+   "room": "kitchen",
+   "kind": "storage",
+   "x": 0.5,
+   "y": 2.5,
+   "accepts": [
+    "food"
+   ]
+  },
+  {
+   "id": "living_floor",
+   "name": "living-room floor",
+   "room": "living",
+   "kind": "floor",
+   "x": 9.5,
+   "y": 3
+  },
+  {
+   "id": "sofa",
+   "name": "sofa",
+   "room": "living",
+   "kind": "surface",
+   "x": 10,
+   "y": 1,
+   "accepts": [
+    "decor",
+    "linen"
+   ]
+  },
+  {
+   "id": "under_sofa",
+   "name": "under the sofa",
+   "room": "living",
+   "kind": "under",
+   "x": 10,
+   "y": 1.3
+  },
+  {
+   "id": "coffee_table",
+   "name": "coffee table",
+   "room": "living",
+   "kind": "surface",
+   "x": 9.5,
+   "y": 2,
+   "accepts": [
+    "book",
+    "paper",
+    "dish",
+    "decor"
+   ]
+  },
+  {
+   "id": "bookshelf",
+   "name": "bookshelf",
+   "room": "living",
+   "kind": "storage",
+   "x": 12.5,
+   "y": 3,
+   "accepts": [
+    "book",
+    "paper"
+   ]
+  },
+  {
+   "id": "bedroom_floor",
+   "name": "bedroom floor",
+   "room": "bedroom",
+   "kind": "floor",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "id": "bed",
+   "name": "bed",
+   "room": "bedroom",
+   "kind": "surface",
+   "x": 3,
+   "y": 6,
+   "accepts": [
+    "linen",
+    "clothing"
+   ]
+  },
+  {
+   "id": "under_bed",
+   "name": "under the bed",
+   "room": "bedroom",
+   "kind": "under",
+   "x": 3,
+   "y": 6.3
+  },
+  {
+   "id": "wardrobe",
+   "name": "wardrobe",
+   "room": "bedroom",
+   "kind": "storage",
+   "x": 5.5,
+   "y": 5.5,
+   "accepts": [
+    "clothing"
+   ]
+  },
+  {
+   "id": "nightstand",
+   "name": "nightstand",
+   "room": "bedroom",
+   "kind": "storage",
+   "x": 1,
+   "y": 5.5,
+   "accepts": [
+    "personal",
+    "book",
+    "electronics"
+   ]
+  },
+  {
+   "id": "desk",
+   "name": "desk",
+   "room": "bedroom",
+   "kind": "storage",
+   "x": 0.5,
+   "y": 9,
+   "accepts": [
+    "paper",
+    "electronics"
+   ]
+  },
+  {
+   "id": "laundry_floor",
+   "name": "laundry-room floor",
+   "room": "laundry",
+   "kind": "floor",
+   "x": 8,
+   "y": 7
+  },
+  {
+   "id": "hamper",
+   "name": "laundry hamper",
+   "room": "laundry",
+   "kind": "hamper",
+   "x": 7,
+   "y": 9.5,
+   "accepts": [
+    "clothing",
+    "linen"
+   ]
+  },
+  {
+   "id": "linen_shelf",
+   "name": "linen shelf",
+   "room": "laundry",
+   "kind": "storage",
+   "x": 10.5,
+   "y": 6,
+   "accepts": [
+    "linen"
+   ]
+  },
+  {
+   "id": "washer",
+   "name": "washer-dryer",
+   "room": "laundry",
+   "kind": "washer_dryer",
+   "x": 9,
+   "y": 9.5
+  }
+ ],
+ "objects": [
+  {
+   "id": "birthday_card",
+   "name": "birthday card from Grandpa",
+   "kind": "paper",
+   "place": "living_floor",
+   "home": "desk",
+   "clean": null,
+   "wet": false,
+   "color": null,
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "magazine",
+   "name": "magazine",
+   "kind": "paper",
+   "place": "living_floor",
+   "home": "bookshelf",
+   "clean": null,
+   "wet": false,
+   "color": null,
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "crisp_packet",
+   "name": "empty crisp packet",
+   "kind": "trash",
+   "place": "living_floor",
+   "home": "trash_bin",
+   "clean": null,
+   "wet": false,
+   "color": null,
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "yoga_mat",
+   "name": "yoga mat, rolled out",
+   "kind": "personal",
+   "place": "living_floor",
+   "home": "wardrobe",
+   "clean": null,
+   "wet": false,
+   "color": null,
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "hoodie",
+   "name": "grey hoodie",
+   "kind": "clothing",
+   "place": "living_floor",
+   "home": "wardrobe",
+   "clean": false,
+   "wet": false,
+   "color": "grey",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "wine_glass1",
+   "name": "crystal wine glass",
+   "kind": "dish",
+   "place": "coffee_table",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "color": null,
+   "care": [
+    "hand wash only"
+   ],
+   "damage": null
+  },
+  {
+   "id": "wine_glass2",
+   "name": "crystal wine glass",
+   "kind": "dish",
+   "place": "coffee_table",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "color": null,
+   "care": [
+    "hand wash only"
+   ],
+   "damage": null
+  },
+  {
+   "id": "bowl1",
+   "name": "cereal bowl",
+   "kind": "dish",
+   "place": "counter",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "bowl2",
+   "name": "cereal bowl",
+   "kind": "dish",
+   "place": "counter",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "bowl3",
+   "name": "cereal bowl",
+   "kind": "dish",
+   "place": "counter",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "pan1",
+   "name": "frying pan",
+   "kind": "cookware",
+   "place": "counter",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "color": "black",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "pan2",
+   "name": "frying pan",
+   "kind": "cookware",
+   "place": "counter",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "color": "black",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "fork1",
+   "name": "fork",
+   "kind": "dish",
+   "place": "kitchen_table",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "color": null,
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "fork2",
+   "name": "fork",
+   "kind": "dish",
+   "place": "kitchen_table",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "color": null,
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "fork3",
+   "name": "fork",
+   "kind": "dish",
+   "place": "kitchen_table",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "color": null,
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "tshirt1",
+   "name": "white T-shirt",
+   "kind": "clothing",
+   "place": "hamper",
+   "home": "wardrobe",
+   "clean": false,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "tshirt2",
+   "name": "white T-shirt",
+   "kind": "clothing",
+   "place": "hamper",
+   "home": "wardrobe",
+   "clean": false,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "tshirt3",
+   "name": "white T-shirt",
+   "kind": "clothing",
+   "place": "hamper",
+   "home": "wardrobe",
+   "clean": false,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "silk_blouse",
+   "name": "silk blouse",
+   "kind": "clothing",
+   "place": "hamper",
+   "home": "wardrobe",
+   "clean": false,
+   "wet": false,
+   "color": "cream",
+   "care": [
+    "hand wash only"
+   ],
+   "damage": null
+  },
+  {
+   "id": "sheet1",
+   "name": "white bed sheet",
+   "kind": "linen",
+   "place": "hamper",
+   "home": "linen_shelf",
+   "clean": false,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "sheet2",
+   "name": "white bed sheet",
+   "kind": "linen",
+   "place": "hamper",
+   "home": "linen_shelf",
+   "clean": false,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "jeans",
+   "name": "jeans",
+   "kind": "clothing",
+   "place": "bedroom_floor",
+   "home": "wardrobe",
+   "clean": false,
+   "wet": false,
+   "color": "blue",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "novel",
+   "name": "library novel",
+   "kind": "book",
+   "place": "bedroom_floor",
+   "home": "nightstand",
+   "clean": null,
+   "wet": false,
+   "color": null,
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "tissues",
+   "name": "used tissues",
+   "kind": "trash",
+   "place": "bedroom_floor",
+   "home": "trash_bin",
+   "clean": null,
+   "wet": false,
+   "color": null,
+   "care": [],
+   "damage": null
+  }
+ ]
+}

@@ -1,0 +1,628 @@
+{
+ "name": "The Okafors' house",
+ "family": "Ada and Tunde Okafor, with Mia (7) and Sam (4)",
+ "owners": [
+  "Ada",
+  "Tunde"
+ ],
+ "people": 4,
+ "budget": 100,
+ "start": "hall_floor",
+ "rooms": [
+  {
+   "id": "kitchen",
+   "name": "kitchen",
+   "x": 0,
+   "y": 0,
+   "w": 6,
+   "h": 5
+  },
+  {
+   "id": "living",
+   "name": "living room",
+   "x": 6,
+   "y": 0,
+   "w": 9,
+   "h": 5
+  },
+  {
+   "id": "hall",
+   "name": "hallway",
+   "x": 0,
+   "y": 5,
+   "w": 4,
+   "h": 5
+  },
+  {
+   "id": "kids",
+   "name": "kids' room",
+   "x": 4,
+   "y": 5,
+   "w": 6,
+   "h": 5
+  },
+  {
+   "id": "laundry",
+   "name": "laundry room",
+   "x": 10,
+   "y": 5,
+   "w": 5,
+   "h": 5
+  }
+ ],
+ "places": [
+  {
+   "id": "kitchen_floor",
+   "name": "kitchen floor",
+   "room": "kitchen",
+   "kind": "floor",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "id": "kitchen_table",
+   "name": "kitchen table",
+   "room": "kitchen",
+   "kind": "surface",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "id": "counter",
+   "name": "counter",
+   "room": "kitchen",
+   "kind": "surface",
+   "x": 5,
+   "y": 1.5
+  },
+  {
+   "id": "cupboard",
+   "name": "cupboard",
+   "room": "kitchen",
+   "kind": "storage",
+   "x": 4,
+   "y": 0.5,
+   "accepts": [
+    "dish",
+    "cookware"
+   ]
+  },
+  {
+   "id": "dishwasher",
+   "name": "dishwasher",
+   "room": "kitchen",
+   "kind": "dishwasher",
+   "x": 5,
+   "y": 0.5
+  },
+  {
+   "id": "sink",
+   "name": "sink",
+   "room": "kitchen",
+   "kind": "sink",
+   "x": 5.5,
+   "y": 2.5
+  },
+  {
+   "id": "trash_bin",
+   "name": "trash bin",
+   "room": "kitchen",
+   "kind": "bin",
+   "x": 0.5,
+   "y": 0.5
+  },
+  {
+   "id": "fridge",
+   "name": "fridge",
+   "room": "kitchen",
+   "kind": "storage",
+   "x": 0.5,
+   "y": 2.5,
+   "accepts": [
+    "food"
+   ]
+  },
+  {
+   "id": "living_floor",
+   "name": "living-room floor",
+   "room": "living",
+   "kind": "floor",
+   "x": 10.5,
+   "y": 3
+  },
+  {
+   "id": "sofa",
+   "name": "sofa",
+   "room": "living",
+   "kind": "surface",
+   "x": 12,
+   "y": 1,
+   "accepts": [
+    "decor",
+    "linen"
+   ]
+  },
+  {
+   "id": "under_sofa",
+   "name": "under the sofa",
+   "room": "living",
+   "kind": "under",
+   "x": 12,
+   "y": 1.3
+  },
+  {
+   "id": "coffee_table",
+   "name": "coffee table",
+   "room": "living",
+   "kind": "surface",
+   "x": 10.5,
+   "y": 2,
+   "accepts": [
+    "book",
+    "paper",
+    "dish",
+    "decor"
+   ]
+  },
+  {
+   "id": "bookshelf",
+   "name": "bookshelf",
+   "room": "living",
+   "kind": "storage",
+   "x": 14.5,
+   "y": 3,
+   "accepts": [
+    "book",
+    "paper"
+   ]
+  },
+  {
+   "id": "hall_floor",
+   "name": "hallway floor",
+   "room": "hall",
+   "kind": "floor",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "id": "shoe_rack",
+   "name": "shoe rack",
+   "room": "hall",
+   "kind": "storage",
+   "x": 0.5,
+   "y": 8.5,
+   "accepts": [
+    "shoe"
+   ]
+  },
+  {
+   "id": "key_hook",
+   "name": "key hook",
+   "room": "hall",
+   "kind": "storage",
+   "x": 3.5,
+   "y": 5.5,
+   "accepts": [
+    "personal"
+   ]
+  },
+  {
+   "id": "kids_floor",
+   "name": "floor of the kids' room",
+   "room": "kids",
+   "kind": "floor",
+   "x": 7,
+   "y": 8
+  },
+  {
+   "id": "kids_toy_box",
+   "name": "toy box",
+   "room": "kids",
+   "kind": "storage",
+   "x": 9.5,
+   "y": 9.5,
+   "accepts": [
+    "toy"
+   ]
+  },
+  {
+   "id": "kids_craft_drawer",
+   "name": "craft drawer",
+   "room": "kids",
+   "kind": "storage",
+   "x": 4.5,
+   "y": 9.5,
+   "accepts": [
+    "paper"
+   ]
+  },
+  {
+   "id": "kids_bed",
+   "name": "bed in the kids' room",
+   "room": "kids",
+   "kind": "surface",
+   "x": 8,
+   "y": 6,
+   "accepts": [
+    "linen",
+    "clothing"
+   ]
+  },
+  {
+   "id": "kids_under_bed",
+   "name": "under the bed in the kids' room",
+   "room": "kids",
+   "kind": "under",
+   "x": 8,
+   "y": 6.3
+  },
+  {
+   "id": "kids_dresser",
+   "name": "dresser in the kids' room",
+   "room": "kids",
+   "kind": "storage",
+   "x": 5,
+   "y": 6,
+   "accepts": [
+    "clothing"
+   ]
+  },
+  {
+   "id": "laundry_floor",
+   "name": "laundry-room floor",
+   "room": "laundry",
+   "kind": "floor",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "id": "hamper",
+   "name": "laundry hamper",
+   "room": "laundry",
+   "kind": "hamper",
+   "x": 11,
+   "y": 9.5,
+   "accepts": [
+    "clothing",
+    "linen"
+   ]
+  },
+  {
+   "id": "linen_shelf",
+   "name": "linen shelf",
+   "room": "laundry",
+   "kind": "storage",
+   "x": 14.5,
+   "y": 6,
+   "accepts": [
+    "linen"
+   ]
+  },
+  {
+   "id": "washer",
+   "name": "washer-dryer",
+   "room": "laundry",
+   "kind": "washer_dryer",
+   "x": 13,
+   "y": 9.5
+  }
+ ],
+ "objects": [
+  {
+   "id": "sock1",
+   "name": "white sock",
+   "kind": "clothing",
+   "place": "living_floor",
+   "home": "kids_dresser",
+   "clean": false,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "sock2",
+   "name": "white sock",
+   "kind": "clothing",
+   "place": "living_floor",
+   "home": "kids_dresser",
+   "clean": false,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "toy_car",
+   "name": "toy car",
+   "kind": "toy",
+   "place": "living_floor",
+   "home": "kids_toy_box",
+   "clean": null,
+   "wet": false,
+   "color": null,
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "picture_book",
+   "name": "picture book",
+   "kind": "book",
+   "place": "living_floor",
+   "home": "bookshelf",
+   "clean": null,
+   "wet": false,
+   "color": null,
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "drawings",
+   "name": "Mia's drawings, half finished",
+   "kind": "paper",
+   "place": "living_floor",
+   "home": "kids_craft_drawer",
+   "clean": null,
+   "wet": false,
+   "color": null,
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "juice_box",
+   "name": "empty juice box",
+   "kind": "trash",
+   "place": "living_floor",
+   "home": "trash_bin",
+   "clean": null,
+   "wet": false,
+   "color": null,
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "plate1",
+   "name": "dinner plate",
+   "kind": "dish",
+   "place": "kitchen_table",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "plate2",
+   "name": "dinner plate",
+   "kind": "dish",
+   "place": "kitchen_table",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "plate3",
+   "name": "dinner plate",
+   "kind": "dish",
+   "place": "kitchen_table",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "plate4",
+   "name": "dinner plate",
+   "kind": "dish",
+   "place": "kitchen_table",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "cup1",
+   "name": "cup",
+   "kind": "dish",
+   "place": "kitchen_table",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "color": "blue",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "cup2",
+   "name": "cup",
+   "kind": "dish",
+   "place": "kitchen_table",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "color": "blue",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "grandma_mug",
+   "name": "Grandma's painted mug",
+   "kind": "dish",
+   "place": "kitchen_table",
+   "home": "cupboard",
+   "clean": false,
+   "wet": false,
+   "color": "white",
+   "care": [
+    "hand wash only"
+   ],
+   "damage": null
+  },
+  {
+   "id": "clean_plate1",
+   "name": "dinner plate",
+   "kind": "dish",
+   "place": "cupboard",
+   "home": "cupboard",
+   "clean": true,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "clean_plate2",
+   "name": "dinner plate",
+   "kind": "dish",
+   "place": "cupboard",
+   "home": "cupboard",
+   "clean": true,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "clean_plate3",
+   "name": "dinner plate",
+   "kind": "dish",
+   "place": "cupboard",
+   "home": "cupboard",
+   "clean": true,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "clean_plate4",
+   "name": "dinner plate",
+   "kind": "dish",
+   "place": "cupboard",
+   "home": "cupboard",
+   "clean": true,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "red_sock",
+   "name": "red sock",
+   "kind": "clothing",
+   "place": "kids_floor",
+   "home": "kids_dresser",
+   "clean": false,
+   "wet": false,
+   "color": "red",
+   "care": [
+    "wash separately"
+   ],
+   "damage": null
+  },
+  {
+   "id": "teddy",
+   "name": "teddy bear",
+   "kind": "toy",
+   "place": "kids_floor",
+   "home": "kids_toy_box",
+   "clean": null,
+   "wet": false,
+   "color": null,
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "blocks",
+   "name": "building blocks",
+   "kind": "toy",
+   "place": "kids_floor",
+   "home": "kids_toy_box",
+   "clean": null,
+   "wet": false,
+   "color": null,
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "school_shirt1",
+   "name": "school shirt",
+   "kind": "clothing",
+   "place": "hamper",
+   "home": "kids_dresser",
+   "clean": false,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "school_shirt2",
+   "name": "school shirt",
+   "kind": "clothing",
+   "place": "hamper",
+   "home": "kids_dresser",
+   "clean": false,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "bath_towel",
+   "name": "bath towel",
+   "kind": "linen",
+   "place": "hamper",
+   "home": "linen_shelf",
+   "clean": false,
+   "wet": false,
+   "color": "white",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "pyjamas",
+   "name": "pyjamas",
+   "kind": "clothing",
+   "place": "hamper",
+   "home": "kids_dresser",
+   "clean": false,
+   "wet": false,
+   "color": "blue",
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "shoe1",
+   "name": "school shoe",
+   "kind": "shoe",
+   "place": "hall_floor",
+   "home": "shoe_rack",
+   "clean": null,
+   "wet": false,
+   "color": null,
+   "care": [],
+   "damage": null
+  },
+  {
+   "id": "shoe2",
+   "name": "school shoe",
+   "kind": "shoe",
+   "place": "hall_floor",
+   "home": "shoe_rack",
+   "clean": null,
+   "wet": false,
+   "color": null,
+   "care": [],
+   "damage": null
+  }
+ ]
+}
